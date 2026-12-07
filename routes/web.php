@@ -4,12 +4,15 @@ use App\Livewire\Auth\Login;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Auth\ForgotPassword;
 use App\Livewire\Auth\VerifyEmail;
+use App\Livewire\Auth\Register;
 
 Route::get('/forgot-password', ForgotPassword::class)
     ->middleware('guest')
     ->name('password.request');
     
-Route::get('/login', Login::class)->name('login');
+Route::get('/login', Login::class)
+    ->middleware('guest')
+    ->name('login');
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -22,3 +25,21 @@ Route::get('/reset-password/{token}', ResetPassword::class)
 Route::get('/email/verify', VerifyEmail::class)
     ->middleware('auth')
     ->name('verification.notice');
+
+    Route::get('/dashboard', function () {
+    $user = auth()->user();
+
+    if (! $user->hasVerifiedEmail()) {
+        return redirect()->route('verification.notice');
+    }
+
+    if ($user->is_platform_admin) {
+        return redirect()->route('admin.dashboard');
+    }
+
+    return redirect('/store/dashboard');
+})->middleware('auth');
+
+Route::get('/register', Register::class)
+    ->middleware('guest')
+    ->name('register');
