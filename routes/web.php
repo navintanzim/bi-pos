@@ -3,6 +3,7 @@ use App\Livewire\Auth\ResetPassword;
 use App\Livewire\Auth\Login;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Auth\ForgotPassword;
+use App\Livewire\Auth\VerifyEmail;
 
 Route::get('/forgot-password', ForgotPassword::class)
     ->middleware('guest')
@@ -17,3 +18,7 @@ Route::get('/', function () {
 Route::get('/reset-password/{token}', ResetPassword::class)
     ->middleware('guest')
     ->name('password.reset');
+
+Route::get('/email/verify', VerifyEmail::class)
+    ->middleware('auth')
+    ->name('verification.notice');

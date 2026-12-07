@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Admin\Dashboard;
 
-Route::middleware(['auth', 'platform.admin'])
+Route::middleware(['auth', 'verified', 'platform.admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {

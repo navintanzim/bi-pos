@@ -10,6 +10,10 @@ class LoginResponse implements LoginResponseContract
     {
         $user = $request->user();
 
+        if (! $user->hasVerifiedEmail()) {
+            return redirect()->route('verification.notice');
+        }
+
         if ($user->is_platform_admin) {
             return redirect()->route('admin.dashboard');
         }
