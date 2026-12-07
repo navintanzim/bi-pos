@@ -24,7 +24,11 @@ class FortifyServiceProvider extends ServiceProvider
     {
         $this->app->singleton(
             LoginResponseContract::class,
-            LoginResponse::class
+            LoginResponse::class,
+        );
+        $this->app->singleton(
+            \Laravel\Fortify\Contracts\PasswordResetResponse::class,
+            \App\Http\Responses\ResetPasswordResponse::class
         );
     }
 
