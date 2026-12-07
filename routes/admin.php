@@ -2,7 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('admin')
+Route::middleware(['auth', 'platform.admin'])
+    ->prefix('admin')
     ->name('admin.')
     ->group(function () {
 
