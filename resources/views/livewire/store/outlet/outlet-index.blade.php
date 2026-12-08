@@ -130,104 +130,117 @@
     </div>
     @endif
 
-    {{-- Outlet Listing --}}
-    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div class="border-b border-slate-200 px-6 py-4">
-            <h2 class="font-semibold text-slate-900">
-                All Outlets
-            </h2>
-        </div>
-
-        @if ($outlets->isEmpty())
-        <div class="px-6 py-12 text-center">
-            <p class="text-sm font-medium text-slate-700">
-                No outlets found.
-            </p>
-            <p class="mt-1 text-sm text-slate-500">
-                Add your first outlet to get started.
-            </p>
-        </div>
-        @else
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-                    <tr>
-                        <th class="px-6 py-3 font-semibold">Outlet Name</th>
-                        <th class="px-6 py-3 font-semibold">Code</th>
-                        <th class="px-6 py-3 font-semibold">Phone</th>
-                        <th class="px-6 py-3 font-semibold">Status</th>
-                        <th class="px-6 py-3 font-semibold">Default</th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
-                            Actions
-                        </th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @foreach ($outlets as $outlet)
-                    <tr wire:key="outlet-{{ $outlet->id }}">
-                        <td class="px-6 py-4 font-medium text-slate-800">
-                            {{ $outlet->name }}
-                        </td>
-                        <td class="px-6 py-4 text-slate-600">
-                            {{ $outlet->code ?: '—' }}
-                        </td>
-                        <td class="px-6 py-4 text-slate-600">
-                            {{ $outlet->phone ?: '—' }}
-                        </td>
-                        <td class="px-6 py-4">
-                            <span class="rounded-full px-2.5 py-1 text-xs font-medium {{ $outlet->is_active ? 'bg-green-50 text-green-700' : 'bg-slate-100 text-slate-600' }}">
-                                {{ $outlet->is_active ? 'Active' : 'Inactive' }}
-                            </span>
-                        </td>
-                        <td class="px-6 py-4">
-                            @if ($outlet->is_default)
-                            <span class="text-xs font-semibold text-indigo-700">
-                                Default
-                            </span>
-                            @else
-                            <span class="text-slate-400">—</span>
-                            @endif
-                        </td>
-
-                        <td class="whitespace-nowrap px-6 py-4 text-sm">
-                            <div class="flex items-center gap-2">
-                                <button
-                                    type="button"
-                                    wire:click="editOutlet({{ $outlet->id }})"
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 transition hover:border-indigo-300 hover:bg-indigo-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                        class="h-4 w-4" fill="none" viewBox="0 0 24 24"
-                                        stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M16.862 4.487l1.687-1.688a2.25 2.25 0 013.182 3.182l-10.5 10.5a4.5 4.5 0 01-1.897 1.13L6 18l.389-3.334a4.5 4.5 0 011.13-1.897l9.343-9.342z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M19.5 7.5l-3-3" />
-                                    </svg>
-                                    Edit
-                                </button>
-
-                                <button
-                                    type="button"
-                                    wire:click="deleteOutlet({{ $outlet->id }})"
-                                    wire:confirm="Are you sure you want to delete this outlet?"
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:border-red-300 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                        class="h-4 w-4" fill="none" viewBox="0 0 24 24"
-                                        stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16" />
-                                    </svg>
-                                    Delete
-                                </button>
-                            </div>
-                        </td>
-
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-        @endif
+    
+{{-- Outlet Listing --}}
+<div class="overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="mb-5">
+        <h2 class="font-semibold text-slate-900">All Outlets</h2>
+        <p class="mt-1 text-sm text-slate-500">
+            View and manage your business outlets.
+        </p>
     </div>
+
+    <div wire:ignore class="overflow-x-auto">
+    <table id="outlets-table" class="w-full text-left text-sm">
+            <thead>
+                <tr>
+                    <th>Outlet Name</th>
+                    <th>Code</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th>Default</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+@script
+<script>
+    const table = $('#outlets-table').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: @js(route('store.outlets.data')),
+        pageLength: 10,
+        order: [[0, 'asc']],
+        columns: [
+            { data: 'name', name: 'name' },
+            {
+                data: 'code',
+                name: 'code',
+                defaultContent: '—',
+                render: function (data, type) {
+                    return type === 'display' && !data ? '—' : data;
+                }
+            },
+            {
+                data: 'phone',
+                name: 'phone',
+                defaultContent: '—',
+                render: function (data, type) {
+                    return type === 'display' && !data ? '—' : data;
+                }
+            },
+            {
+                data: 'is_active',
+                name: 'is_active',
+                render: function (data, type) {
+                    if (type !== 'display') return data;
+
+                    return data
+                        ? '<span class="rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">Active</span>'
+                        : '<span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Inactive</span>';
+                }
+            },
+            {
+                data: 'is_default',
+                name: 'is_default',
+                render: function (data, type) {
+                    if (type !== 'display') return data;
+
+                    return data
+                        ? '<span class="text-xs font-semibold text-indigo-700">Default</span>'
+                        : '—';
+                }
+            },
+            {
+                data: 'actions',
+                name: 'actions',
+                orderable: false,
+                searchable: false
+            }
+        ],
+        language: {
+            emptyTable: 'No outlets found.',
+            search: 'Search outlets:',
+            lengthMenu: 'Show _MENU_ outlets',
+            info: 'Showing _START_ to _END_ of _TOTAL_ outlets',
+        }
+    });
+
+    // Refresh the table after Livewire changes an outlet.
+    $wire.on('outlets-updated', () => {
+        table.ajax.reload(null, false);
+    });
+
+    // Handle Edit and Delete buttons generated by Yajra.
+    $('#outlets-table').on('click', 'button[data-action]', function () {
+        const action = this.dataset.action;
+        const outletId = Number(this.dataset.id);
+
+        if (action === 'edit') {
+            $wire.call('editOutlet', outletId);
+        }
+
+        if (action === 'delete') {
+            if (confirm('Are you sure you want to delete this outlet?')) {
+                $wire.call('deleteOutlet', outletId);
+            }
+        }
+    });
+</script>
+@endscript
+
 
 </div>

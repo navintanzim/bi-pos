@@ -83,26 +83,25 @@ class OutletIndex extends Component
         }
 
         $this->closeForm();
-
-        session()->flash('success', 'Outlet created successfully.');
+        $this->dispatch('outlets-updated');
     }
 
-    public function render(
-        ActiveBusinessService $activeBusinessService,
-        OutletService $outletService
-    ) {
-        $business = $activeBusinessService->getActiveBusiness(
-            auth()->user()
-        );
+   
+public function render(
+    ActiveBusinessService $activeBusinessService
+) {
+    $business = $activeBusinessService->getActiveBusiness(
+        auth()->user()
+    );
 
-        return view('livewire.store.outlet.outlet-index', [
-            'business' => $business,
-            'outlets' => $outletService->getOutlets($business),
-        ])->layout('layouts.store', [
-            'title' => 'Outlet Setup',
-            'activeBusiness' => $business,
-        ]);
-    }
+    return view('livewire.store.outlet.outlet-index', [
+        'business' => $business,
+    ])->layout('layouts.store', [
+        'title' => 'Outlet Setup',
+        'activeBusiness' => $business,
+    ]);
+}
+
 
     public function editOutlet(
     int $outletId,
@@ -140,6 +139,7 @@ public function deleteOutlet(
         $outletService->deleteOutlet($business, $outlet);
 
         session()->flash('success', 'Outlet deleted successfully.');
+        $this->dispatch('outlets-updated');
     } catch (\RuntimeException $exception) {
         $this->addError('outlets', $exception->getMessage());
     }

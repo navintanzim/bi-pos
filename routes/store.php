@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Livewire\Store\Onboarding\BusinessOnboarding;
 use App\Livewire\Store\Dashboard;
 use App\Livewire\Store\BusinessCreate;
-
+use App\Http\Controllers\Store\OutletDataTableController;
     Route::middleware(['auth', 'verified'])
     ->prefix('store')
     ->name('store.')
@@ -26,4 +26,7 @@ use App\Livewire\Store\BusinessCreate;
     ->middleware('business.member')
     ->name('outlets.index');
     
+    Route::get('/outlets/data', OutletDataTableController::class)
+    ->middleware('business.member')
+    ->name('outlets.data');
     });

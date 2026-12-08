@@ -5,11 +5,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
+    
     <title>{{ $title ?? 'Store' }} - {{ config('app.name') }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('assets/css/datatables.min.css') }}">
     @livewireStyles
+    
 </head>
 
 <body class="min-h-screen bg-slate-50 font-sans antialiased">
@@ -65,7 +67,8 @@
             {{ $slot }}
         </main>
     </div>
-
+<script src="{{ asset('assets/js/jquery-3.7.1.min.js') }}"></script>
+<script src="{{ asset('assets/js/datatables.min.js') }}"></script>
     @livewireScripts
 </body>
 
