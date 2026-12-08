@@ -18,6 +18,18 @@ class LoginResponse implements LoginResponseContract
             return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->intended('/store/dashboard');
+        $hasActiveBusiness = $user->businesses()
+            ->wherePivot('is_active', true)
+            ->exists();
+
+        if ($hasActiveBusiness) {
+            return redirect()->route('store.dashboard');
+        }
+
+        if ($user->businesses()->exists()) {
+            abort(403, 'Your business access is currently inactive.');
+        }
+
+        return redirect()->route('store.onboarding.business');
     }
 }

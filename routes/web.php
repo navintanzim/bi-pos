@@ -26,7 +26,8 @@ Route::get('/email/verify', VerifyEmail::class)
     ->middleware('auth')
     ->name('verification.notice');
 
-    Route::get('/dashboard', function () {
+    
+Route::get('/dashboard', function () {
     $user = auth()->user();
 
     if (! $user->hasVerifiedEmail()) {
@@ -37,8 +38,22 @@ Route::get('/email/verify', VerifyEmail::class)
         return redirect()->route('admin.dashboard');
     }
 
-    return redirect('/store/dashboard');
+    $hasActiveBusiness = $user->businesses()
+        ->wherePivot('is_active', true)
+        ->exists();
+
+    if ($hasActiveBusiness) {
+        return redirect()->route('store.dashboard');
+    }
+
+    // Don't let users with inactive memberships create another business.
+    if ($user->businesses()->exists()) {
+        abort(403, 'Your business access is currently inactive.');
+    }
+
+    return redirect()->route('store.onboarding.business');
 })->middleware('auth');
+
 
 Route::get('/register', Register::class)
     ->middleware('guest')
