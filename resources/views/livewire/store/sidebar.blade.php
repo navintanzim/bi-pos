@@ -8,28 +8,37 @@
     <nav class="space-y-1 p-3">
         <a
             href="{{ route('store.dashboard') }}"
-            class="flex items-center gap-3 rounded-lg bg-indigo-50 px-3 py-2.5 text-sm font-semibold text-indigo-700"
-        >
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition
+        {{ request()->routeIs('store.dashboard')
+            ? 'bg-indigo-50 font-semibold text-indigo-700'
+            : 'font-medium text-slate-700 hover:bg-slate-50' }}">
             <span class="w-5 text-center">▦</span>
             Dashboard
         </a>
+        <a
+            href="{{ route('store.outlets.index') }}"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition
+        {{ request()->routeIs('store.outlets.*')
+            ? 'bg-indigo-50 font-semibold text-indigo-700'
+            : 'font-medium text-slate-700 hover:bg-slate-50' }}">
+            <span class="w-5 text-center">⌂</span>
+            Outlet Setup
+        </a>
 
         @foreach ([
-            ['icon' => '♙', 'label' => 'User Manage'],
-            ['icon' => '⌂', 'label' => 'Outlet Setup'],
-            ['icon' => '▤', 'label' => 'Product Category'],
-            ['icon' => '□', 'label' => 'Product'],
-            ['icon' => '🛒', 'label' => 'POS'],
-            ['icon' => '▥', 'label' => 'Stock Management'],
-            ['icon' => '⚙', 'label' => 'Profile & Subscription'],
+        ['icon' => '♙', 'label' => 'User Manage'],
+        ['icon' => '▤', 'label' => 'Product Category'],
+        ['icon' => '□', 'label' => 'Product'],
+        ['icon' => '🛒', 'label' => 'POS'],
+        ['icon' => '▥', 'label' => 'Stock Management'],
+        ['icon' => '⚙', 'label' => 'Profile & Subscription'],
         ] as $item)
-            <div
-                class="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400"
-                title="Coming soon"
-            >
-                <span class="w-5 text-center">{{ $item['icon'] }}</span>
-                {{ $item['label'] }}
-            </div>
+        <div
+            class="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400"
+            title="Coming soon">
+            <span class="w-5 text-center">{{ $item['icon'] }}</span>
+            {{ $item['label'] }}
+        </div>
         @endforeach
     </nav>
 </aside>

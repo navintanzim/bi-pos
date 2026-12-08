@@ -1,5 +1,5 @@
 <?php
-
+use App\Livewire\Store\Outlet\OutletIndex;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Store\Onboarding\BusinessOnboarding;
 use App\Livewire\Store\Dashboard;
@@ -21,5 +21,9 @@ use App\Livewire\Store\BusinessCreate;
     Route::get('/businesses/create', BusinessCreate::class)
     ->middleware('business.member')
     ->name('businesses.create');
+
+    Route::get('/outlets', OutletIndex::class)
+    ->middleware('business.member')
+    ->name('outlets.index');
     
     });

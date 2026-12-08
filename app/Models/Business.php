@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-
+use Illuminate\Database\Eloquent\Relations\HasMany;
 class Business extends Model
 {
     protected $fillable = [
@@ -32,5 +32,9 @@ class Business extends Model
         return $this->belongsToMany(User::class)
             ->withPivot(['role', 'is_active'])
             ->withTimestamps();
+    }
+    public function outlets(): HasMany
+    {
+        return $this->hasMany(Outlet::class);
     }
 }
