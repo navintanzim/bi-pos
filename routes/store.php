@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Store\Onboarding\BusinessOnboarding;
 use App\Livewire\Store\Dashboard;
+use App\Livewire\Store\BusinessCreate;
 
     Route::middleware(['auth', 'verified'])
     ->prefix('store')
@@ -16,5 +17,9 @@ use App\Livewire\Store\Dashboard;
     Route::get('/dashboard', Dashboard::class)
     ->middleware('business.member')
     ->name('dashboard');
+    
+    Route::get('/businesses/create', BusinessCreate::class)
+    ->middleware('business.member')
+    ->name('businesses.create');
     
     });
