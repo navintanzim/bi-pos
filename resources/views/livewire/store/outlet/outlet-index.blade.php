@@ -10,13 +10,14 @@
                 Manage outlets for {{ $business->name }}.
             </p>
         </div>
-
+        @if (! $showForm)
         <button
             type="button"
             wire:click="openForm"
             class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
             + Add Outlet
         </button>
+        @endif
     </div>
 
     {{-- Success Message --}}
@@ -79,7 +80,7 @@
                     </label>
                     <input
                         type="text"
-                        wire:model="phone"
+                        wire:model.blur="phone"
                         placeholder="Outlet phone number"
                         class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                     @error('phone')
@@ -130,117 +131,128 @@
     </div>
     @endif
 
-    
-{{-- Outlet Listing --}}
-<div class="overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-    <div class="mb-5">
-        <h2 class="font-semibold text-slate-900">All Outlets</h2>
-        <p class="mt-1 text-sm text-slate-500">
-            View and manage your business outlets.
-        </p>
+
+    {{-- Outlet Listing --}}
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="mb-5">
+            <h2 class="font-semibold text-slate-900">All Outlets</h2>
+            <p class="mt-1 text-sm text-slate-500">
+                View and manage your business outlets.
+            </p>
+        </div>
+@error('outlets')
+    <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {{ $message }}
+    </div>
+@enderror
+        <div wire:ignore class="overflow-x-auto">
+            <table id="outlets-table" class="w-full text-left text-sm">
+                <thead>
+                    <tr>
+                        <th>Outlet Name</th>
+                        <th>Code</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Default</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
     </div>
 
-    <div wire:ignore class="overflow-x-auto">
-    <table id="outlets-table" class="w-full text-left text-sm">
-            <thead>
-                <tr>
-                    <th>Outlet Name</th>
-                    <th>Code</th>
-                    <th>Phone</th>
-                    <th>Status</th>
-                    <th>Default</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-        </table>
-    </div>
-</div>
+    @script
+    <script>
+        const table = $('#outlets-table').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: @js(route('store.outlets.data')),
+            pageLength: 10,
+            order: [
+                [0, 'asc']
+            ],
+            columns: [{
+                    data: 'name',
+                    name: 'name',
+                    render: $.fn.dataTable.render.text()
+                },
+                {
+                    data: 'code',
+                    name: 'code',
+                    render: $.fn.dataTable.render.text(),
+                    defaultContent: '—',
+                    render: function(data, type) {
+                        return type === 'display' && !data ? '—' : data;
+                    }
+                },
+                {
+                    data: 'phone',
+                    name: 'phone',
+                    render: $.fn.dataTable.render.text(),
+                    defaultContent: '—',
+                    render: function(data, type) {
+                        return type === 'display' && !data ? '—' : data;
+                    }
+                },
+                {
+                    data: 'is_active',
+                    name: 'is_active',
+                    render: function(data, type) {
+                        if (type !== 'display') return data;
 
-@script
-<script>
-    const table = $('#outlets-table').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: @js(route('store.outlets.data')),
-        pageLength: 10,
-        order: [[0, 'asc']],
-        columns: [
-            { data: 'name', name: 'name' },
-            {
-                data: 'code',
-                name: 'code',
-                defaultContent: '—',
-                render: function (data, type) {
-                    return type === 'display' && !data ? '—' : data;
-                }
-            },
-            {
-                data: 'phone',
-                name: 'phone',
-                defaultContent: '—',
-                render: function (data, type) {
-                    return type === 'display' && !data ? '—' : data;
-                }
-            },
-            {
-                data: 'is_active',
-                name: 'is_active',
-                render: function (data, type) {
-                    if (type !== 'display') return data;
+                        return data ?
+                            '<span class="rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">Active</span>' :
+                            '<span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Inactive</span>';
+                    }
+                },
+                {
+                    data: 'is_default',
+                    name: 'is_default',
+                    render: function(data, type) {
+                        if (type !== 'display') return data;
 
-                    return data
-                        ? '<span class="rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">Active</span>'
-                        : '<span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Inactive</span>';
+                        return data ?
+                            '<span class="text-xs font-semibold text-indigo-700">Default</span>' :
+                            '—';
+                    }
+                },
+                {
+                    data: 'actions',
+                    name: 'actions',
+                    orderable: false,
+                    searchable: false
                 }
-            },
-            {
-                data: 'is_default',
-                name: 'is_default',
-                render: function (data, type) {
-                    if (type !== 'display') return data;
-
-                    return data
-                        ? '<span class="text-xs font-semibold text-indigo-700">Default</span>'
-                        : '—';
-                }
-            },
-            {
-                data: 'actions',
-                name: 'actions',
-                orderable: false,
-                searchable: false
+            ],
+            language: {
+                emptyTable: 'No outlets found.',
+                search: 'Search outlets:',
+                lengthMenu: 'Show _MENU_ outlets',
+                info: 'Showing _START_ to _END_ of _TOTAL_ outlets',
             }
-        ],
-        language: {
-            emptyTable: 'No outlets found.',
-            search: 'Search outlets:',
-            lengthMenu: 'Show _MENU_ outlets',
-            info: 'Showing _START_ to _END_ of _TOTAL_ outlets',
-        }
-    });
+        });
 
-    // Refresh the table after Livewire changes an outlet.
-    $wire.on('outlets-updated', () => {
-        table.ajax.reload(null, false);
-    });
+        // Refresh the table after Livewire changes an outlet.
+        $wire.on('outlets-updated', () => {
+            table.ajax.reload(null, false);
+        });
 
-    // Handle Edit and Delete buttons generated by Yajra.
-    $('#outlets-table').on('click', 'button[data-action]', function () {
-        const action = this.dataset.action;
-        const outletId = Number(this.dataset.id);
+        // Handle Edit and Delete buttons generated by Yajra.
+        $('#outlets-table').on('click', 'button[data-action]', function() {
+            const action = this.dataset.action;
+            const outletId = Number(this.dataset.id);
 
-        if (action === 'edit') {
-            $wire.call('editOutlet', outletId);
-        }
-
-        if (action === 'delete') {
-            if (confirm('Are you sure you want to delete this outlet?')) {
-                $wire.call('deleteOutlet', outletId);
+            if (action === 'edit') {
+                $wire.call('editOutlet', outletId);
             }
-        }
-    });
-</script>
-@endscript
+
+            if (action === 'delete') {
+                if (confirm('Are you sure you want to delete this outlet?')) {
+                    $wire.call('deleteOutlet', outletId);
+                }
+            }
+        });
+    </script>
+    @endscript
 
 
 </div>

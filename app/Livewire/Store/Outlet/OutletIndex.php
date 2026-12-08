@@ -21,7 +21,7 @@ class OutletIndex extends Component
     {
         $business = app(ActiveBusinessService::class)
             ->getActiveBusiness(auth()->user());
-
+        abort_if(! $business, 403, 'No active business selected.');
         return [
             'name' => ['required', 'string', 'max:255'],
             'code' => [
@@ -32,7 +32,12 @@ class OutletIndex extends Component
                     ->where('business_id', $business->id)
                     ->ignore($this->editingOutletId),
             ],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => [
+                'nullable',
+                'string',
+                'max:30',
+                'regex:/^\+?[0-9][0-9\s().-]*$/',
+            ],
             'address' => ['nullable', 'string', 'max:255'],
             'is_default' => ['boolean'],
         ];
@@ -63,7 +68,11 @@ class OutletIndex extends Component
         ActiveBusinessService $activeBusinessService,
         OutletService $outletService
     ) {
+        $this->phone = trim($this->phone);
+
         $validated = $this->validate();
+
+        $validated['phone'] = $validated['phone'] ?: null;
 
         $business = $activeBusinessService->getActiveBusiness(
             auth()->user()
@@ -143,6 +152,13 @@ public function deleteOutlet(
     } catch (\RuntimeException $exception) {
         $this->addError('outlets', $exception->getMessage());
     }
+}
+
+protected function messages(): array
+{
+    return [
+        'phone.regex' => 'Please enter a valid phone number. Letters are not allowed.',
+    ];
 }
 
 }
