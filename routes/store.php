@@ -6,6 +6,7 @@ use App\Livewire\Store\Dashboard;
 use App\Livewire\Store\BusinessCreate;
 use App\Http\Controllers\Store\OutletDataTableController;
 use App\Livewire\Store\ProductCategory\ProductCategoryIndex;
+use App\Livewire\Store\Product\ProductIndex;
 
     Route::middleware(['auth', 'verified'])
     ->prefix('store')
@@ -36,5 +37,8 @@ use App\Livewire\Store\ProductCategory\ProductCategoryIndex;
     ->middleware('business.member')
     ->name('product-categories.index');
 
+    Route::get('/products', ProductIndex::class)
+    ->middleware('business.member')
+    ->name('products.index');
     
     });

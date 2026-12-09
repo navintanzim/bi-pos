@@ -51,7 +51,15 @@ class ProductCategoryIndex extends Component
             ? $productCategoryService->getSubtreeHeight($editingCategory)
             : 1;
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('product_categories', 'name')
+                    ->where('business_id', $business->id)
+                    ->where('parent_id', $this->parent_id ?: null)
+                    ->ignore($this->editingCategoryId),
+            ],
             'code' => [
                 'nullable',
                 'string',
