@@ -24,10 +24,18 @@
             <span class="w-5 text-center">⌂</span>
             Outlet Setup
         </a>
+        <a
+            href="{{ route('store.product-categories.index') }}"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition
+    {{ request()->routeIs('store.product-categories.*')
+        ? 'bg-indigo-50 font-semibold text-indigo-700'
+        : 'font-medium text-slate-700 hover:bg-slate-50' }}">
+            <span class="w-5 text-center">▤</span>
+            Product Category
+        </a>
 
         @foreach ([
         ['icon' => '♙', 'label' => 'User Manage'],
-        ['icon' => '▤', 'label' => 'Product Category'],
         ['icon' => '□', 'label' => 'Product'],
         ['icon' => '🛒', 'label' => 'POS'],
         ['icon' => '▥', 'label' => 'Stock Management'],

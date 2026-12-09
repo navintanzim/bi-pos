@@ -5,6 +5,8 @@ use App\Livewire\Store\Onboarding\BusinessOnboarding;
 use App\Livewire\Store\Dashboard;
 use App\Livewire\Store\BusinessCreate;
 use App\Http\Controllers\Store\OutletDataTableController;
+use App\Livewire\Store\ProductCategory\ProductCategoryIndex;
+
     Route::middleware(['auth', 'verified'])
     ->prefix('store')
     ->name('store.')
@@ -29,4 +31,10 @@ use App\Http\Controllers\Store\OutletDataTableController;
     Route::get('/outlets/data', OutletDataTableController::class)
     ->middleware('business.member')
     ->name('outlets.data');
+
+    Route::get('/product-categories', ProductCategoryIndex::class)
+    ->middleware('business.member')
+    ->name('product-categories.index');
+
+    
     });

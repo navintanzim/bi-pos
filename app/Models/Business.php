@@ -37,4 +37,8 @@ class Business extends Model
     {
         return $this->hasMany(Outlet::class);
     }
+    public function productCategories(): HasMany
+    {
+        return $this->hasMany(ProductCategory::class);
+    }
 }
