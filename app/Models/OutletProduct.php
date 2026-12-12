@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class OutletProduct extends Model
 {
     protected $fillable = [
+        'product_variant_id',
         'outlet_id',
         'is_available',
         'selling_price',
@@ -24,9 +25,9 @@ class OutletProduct extends Model
         ];
     }
 
-    public function product(): BelongsTo
+    public function variant(): BelongsTo
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(ProductVariant::class, 'product_variant_id');
     }
 
     public function outlet(): BelongsTo
